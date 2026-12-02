@@ -13,6 +13,7 @@ Sources and their terms (respect them):
 
 import argparse
 import sys
+from urllib.parse import quote
 
 from common import dump, fetch_json, job, matches, strip_html
 
@@ -49,7 +50,7 @@ def arbeitnow(pages=3):
 
 def remotive(keywords):
     q = keywords[0] if keywords else ""
-    d = fetch_json(f"https://remotive.com/api/remote-jobs?search={q}", cache_hours=6)
+    d = fetch_json(f"https://remotive.com/api/remote-jobs?search={quote(q)}", cache_hours=6)
     out = []
     for j in (d or {}).get("jobs", []):
         out.append(job("Remotive", j.get("title"), j.get("company_name"), j.get("url"),
